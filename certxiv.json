@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {
+      "run": "verify_growing_torsion.py",
+      "timeout_seconds": 60
+    }
+  ]
+}
