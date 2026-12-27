@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the article published in certXiv.org at https://certxiv.org/abs/certxiv:2612.00203v1."
+title: "Uniform abc on Elliptic Curves with Growing Full Rational Torsion"
+type: software
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+url: "https://certxiv.org/abs/certxiv:2612.00203v1"
+repository-code: "https://github.com/tommac/abc-growing-torsion"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Maciejewski
+      given-names: Tom
+  title: "Uniform abc on Elliptic Curves with Growing Full Rational Torsion"
+  journal: certXiv
+  year: 2026
+  url: "https://certxiv.org/abs/certxiv:2612.00203v1"
+  notes: "Published in certXiv.org, certxiv:2612.00203v1"

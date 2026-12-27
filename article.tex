@@ -1,0 +1,427 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1in,vmargin=.92in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Norm}{\operatorname{N}}
+\title[Uniform abc with growing rational torsion]{Uniform \texorpdfstring{$abc$}{abc} on Elliptic Curves with Growing Full Rational Torsion}
+\author{Tom Maciejewski}
+\date{}
+\hypersetup{pdfauthor={Tom Maciejewski}}
+\hypersetup{pdftitle={Uniform abc on Elliptic Curves with Growing Full Rational Torsion}}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00203v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00203v1}}}}
+\begin{abstract}
+Uniform number-field $abc$ is equivalent to a sharp
+conductor bound with a discriminant term on elliptic curves with everywhere
+split multiplicative bad reduction and full rational $3\cdot5^k$-torsion,
+where $k$ may be required to grow at any prescribed sublinear rate
+in the logarithmic $j$-height. Their minimal discriminant ideals
+are $(3\cdot5^k)$th powers. The construction uses a degree-$60$
+parameter-to-$j$ map and specializes its division fields.
+At tame bad primes, the decrease in normalized conductor under
+base change equals the increase in normalized field discriminant.
+The error at $3$ and $5$ is $O(k)$, with an absolute constant
+independent of the input number field. In particular the sharp
+bound can be restricted to curves of logarithmic $j$-height $H$
+with level at least $\exp(H/\log(2+H))$. We also give unconditional
+sequences with polynomially growing level for which an additive
+constant at exponent six cannot suffice.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+For a number field $K$ put
+$d_K=\log|\operatorname{Disc}(K)|/[K:\Q]$. For
+$z\in K\setminus\{0,1\}$ let $h(z)$ be the absolute logarithmic
+height and let $r_K(z)$ be the sum of $\log\Norm\mathfrak p$
+over finite primes where $z$ reduces to $0,1,\infty$, divided
+by $[K:\Q]$. We use the formulation of uniform $abc$
+\begin{equation}\label{abc}
+ (1-\eta)h(z)\le r_K(z)+d_K+O_\eta(1)
+ \qquad(\eta>0),
+\end{equation}
+with a constant independent of $K$. It suffices to take
+$K=\Q(z)$. At each prime where the radical decreases under
+extension, its decrease is at most the increase in normalized
+field discriminant, since the relative different exponent
+is at least $e-1$ for ramification index $e$.
+
+For an elliptic curve $E/L$, write
+$H(E)=h(j(E))$ and $\ell_L(E)=\log\Norm_{L/\Q}(\mathfrak N_E)/[L:\Q]$
+for its normalized logarithmic conductor.
+A level $M$ is full and rational when all points of $E[M]$
+are defined over $L$.
+
+\begin{theorem}\label{main}
+Let $\rho:[0,\infty)\to[0,\infty)$ be locally bounded with
+$\rho(H)=o(H)$. Uniform $abc$ is equivalent to the following
+statement. For each $\varepsilon>0$ there is a constant
+depending only on $\varepsilon$ and $\rho$ such that
+\begin{equation}\label{sz}
+ H(E)\le(6+\varepsilon)\bigl(\ell_L(E)+d_L\bigr)+O_{\varepsilon,\rho}(1)
+\end{equation}
+for all $E/L$ satisfying both conditions:
+\begin{enumerate}
+\item All bad reduction is split multiplicative.
+\item The curve has full rational $M$-torsion for some
+$M=3\cdot5^k$ with $k\ge1$ and $\log M\ge\rho(H(E))$.
+\end{enumerate}
+At every bad prime the minimal discriminant valuation and
+the Tamagawa number are equal and divisible by $M$.
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+Fix $0<\theta<1/4$. There are infinitely many curves satisfying
+the reduction and torsion conditions of Theorem~\ref{main} with
+$H(E)\to\infty$ and full rational torsion level
+$M\gg H(E)^\theta$ for which
+\[
+ H(E)-6\bigl(\ell_L(E)+d_L\bigr)
+ \ge (6-24\theta)\log H(E)-O_\theta(1).
+\]
+\end{corollary}
+
+For example, $\rho(H)=H/\log(2+H)$ forces the level to grow
+faster than any power of $H$. More generally the theorem allows
+any prescribed lower bound of the form $\exp(o(H))$.
+The conclusion concerns the original sharp coefficient six.
+
+The classical link between $abc$ and sharp bounds for elliptic
+invariants is due to Oesterl\'e and Hindry
+\cite[\S3, Conjectures 3, 4 and 4']{Oesterle}.
+The conductor--discriminant compensation used here appears in
+general form in Mochizuki's comparison for covers of open
+curves \cite[Proposition 1.7]{Mochizuki}. Our local argument
+specializes it to torsion fields, with an error estimate that
+tracks the growing level. The full-level-five model supplies a
+degree-$60$ map and control at residue characteristic five.
+The companion manuscript \emph{The Number-Field $abc$ Conjecture
+on an Everywhere Split Full-Level-Five Family} uses the same model
+and local calculations with an auxiliary field fixed by the input
+degree bound. Here division fields vary with the parameter and the
+required torsion level.
+
+\section{The transfer through a division field}
+
+Fix a primitive fifth root of unity $\zeta$, set
+$\alpha=\zeta+\zeta^{-1}$, and let $K=\Q(z)$ and $F=K(\zeta)$.
+For $t=\alpha z$ use the curve with Weierstrass coefficients
+\begin{equation}\label{model}
+ E_t:\quad(a_1,a_2,a_3,a_4,a_6)
+ = (1-b,-b,-b,-5b^3-10b^2+5b,-b^5-10b^4+5b^3-15b^2+b),
+ \qquad b=-t^5 .
+\end{equation}
+Omit the finitely many cusps. Let $D$ be the reduced cusp
+divisor in the $z$ coordinate and $r_{D,F}(z)$ its normalized
+finite prime count. The local calculations in the next section
+give the degree-$60$ identity $H(E_t)=60h(z)+O(1)$ and the
+following two properties:
+\begin{enumerate}
+\item Away from five the curve over $F$ is good or split
+multiplicative, and the multiplicative primes are precisely
+the primes counted by $D$.
+\item At every prime above five, the curve is either potentially
+good or already split multiplicative.
+\end{enumerate}
+For $k\ge1$ set $M=3\cdot5^k$ and $L=F(E_t[M])$.
+Since $E_t[5]$ is rational over $F$,
+\begin{equation}\label{degree}
+ [L:K]\le 192\cdot 5^{4(k-1)}.
+\end{equation}
+In fact $L/F$ is Galois, with group inside the product of
+$\operatorname{GL}_2(\mathbb F_3)$ and the kernel of reduction
+modulo $5$ in $\operatorname{GL}_2(\mathbb Z/5^k\mathbb Z)$.
+The former has order $48$, and the latter has order $5^{4(k-1)}$.
+At a potentially good prime above five, inertia has finite image
+on the $3$-adic Tate module by the N\'eron--Ogg--Shafarevich criterion.
+Over $L$ its image lies in $1+3M_2(\mathbb Z_3)$ because the
+$3$-torsion is rational. This subgroup has no nontrivial elements
+of finite order: if $A-I$ has valuation $a\ge1$, the binomial
+expansion gives valuation $a+1$ for $A^3-I$, and valuation $a$
+for $A^m-I$ when $3\nmid m$. The inertia image is therefore
+trivial, giving good reduction. At all other
+places semistable reduction over $F$ persists over $L$.
+Every bad prime is therefore split multiplicative.
+For its Tate parameter $q$, full $M$-torsion implies that
+$q^{1/M}$ is rational over the local field, including when
+the residue characteristic divides $M$. Indeed the class of
+$q^{1/M}$ in the Tate uniformization is fixed only if every
+Galois conjugate of $q^{1/M}$ differs by a power of $q$.
+Its valuation forces that power to be zero.
+Thus the local discriminant valuation and the Tamagawa number
+are $v(q)\in M\mathbb Z_{>0}$ \cite[Chapter V]{Advanced}.
+
+\begin{lemma}[Transfer estimate]\label{transfer}
+With the definitions above,
+\[
+ \ell_L(E_t)+d_L=r_{D,F}(z)+d_K+O(k),
+\]
+where the implied constant is absolute. The error on the upper
+side is at most $4k\log 5+O(1)$. Consequently
+\begin{equation}\label{defect}
+ H(E_t)/6-\ell_L(E_t)-d_L
+ \ \ge\ h(z)-r_K(z)-d_K-4k\log 5-O(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each prime of $F$ away from $3$ and $5$ with good
+reduction, $L/F$ is unramified by the N\'eron--Ogg--Shafarevich
+criterion \cite[Chapter VII, \S7]{AEC}. At a split multiplicative
+prime, the extension is obtained locally by adjoining $\mu_M$
+and an $M$th root of the Tate parameter. The roots of unity
+are unramified there, and the second extension is tame.
+For each prime $\mathfrak p$ of $F$ in this case, write $e_i,f_i$
+for the relative ramification indices and residue degrees.
+The conductor exponent at each prime above $\mathfrak p$ is one,
+and the relative different exponent is $e_i-1$. Their combined
+contribution is
+\[
+ \frac{1}{[L:\Q]}\sum_i f_i(1+e_i-1)\log\Norm\mathfrak p
+ =\frac{\log\Norm\mathfrak p}{[F:\Q]}.
+\]
+Thus the compensation is exact at these primes. The base
+extension $F/K$ is unramified outside five.
+
+For a finite extension of local fields of residue
+characteristic $p$, the relative different exponent is
+at most $e-1+e\,v_{\rm base}(e)$ \cite[Chapter III, \S6]{Serre}.
+For a direct proof, pass through the maximal unramified
+subextension and use the derivative of an Eisenstein
+uniformizer polynomial. The valuations of the nonzero
+derivative terms are distinct modulo $e$, and the leading
+term has valuation $e-1+e\,v_{\rm base}(e)$.
+If each local ramification index has $p$-part at most $p^a$,
+the normalized contribution of the relative different at $p$
+is therefore at most $(1+a)\log p$. This follows by summing
+the bound with residue-degree weights, using
+$\sum_{\mathfrak p\mid p}e_{\mathfrak p} f_{\mathfrak p}
+=[F:\Q]$. At $3$ the bound for $L/F$ is $2\log 3$.
+At $5$ it is $(1+4(k-1))\log 5$.
+The contribution of $F/K$ is at most $\log 5$ because that
+extension is tame. Each truncated conductor or divisor
+count over a rational prime is at most $\log p$.
+These bounds prove the claimed $O(k)$ error.
+
+The divisor $D$ consists of twelve points, including
+$0,1,\infty$. The additional nine contribute at most
+$9h(z)+O(1)$, by evaluating their fixed homogeneous defining
+form and applying the product formula. The height constant
+is uniform over containing fields because the form is fixed
+over $\Q(\zeta)$. The radical on the three marked points
+changes by at most $\log 5$ from $K$ to $F$.
+Together with $H(E_t)=60h(z)+O(1)$, this proves \eqref{defect}.
+\end{proof}
+
+For an explicit tame check, take $t=11$. The curve over
+$\Q_{11}$ is split with Tate parameter valuation $5$.
+The field of its $3$-torsion is
+$\Q_{11}(\mu_3,11^{1/3})$. Indeed every $11$-adic unit
+is a cube by Hensel's lemma, and the valuations of the Tate
+parameter and $11$ agree up to an invertible factor modulo
+$3$. This extension has $e=3$, $f=2$, and different
+exponent $2$. The Tamagawa number increases from $5$ to $15$,
+while the conductor contribution drops from $\log 11$ to
+$\tfrac13\log 11$. The remaining $\tfrac23\log 11$
+is the normalized discriminant contribution.
+
+\section{Proof of the equivalence}
+
+Assume uniform $abc$. In fact it gives \eqref{sz} for every
+semistable elliptic curve, over every number field. Exclude
+$j=0,1728$, whose heights are bounded, and apply \eqref{abc}
+to $u=j/1728$ in the curve's field $L$.
+At each good prime of residue characteristic different from
+$2$ and $3$, take a local minimal equation. Its discriminant
+is a unit and
+\[
+ v(u)=3v(c_4),\qquad v(1-u)=2v(c_6)
+\]
+from $c_4^3-c_6^2=1728\Delta$. Such a prime contributes to the
+radical of $u$ only if $v(u)\ge3$ or $v(1-u)\ge2$.
+For a nonzero algebraic number the sum of its positive
+finite valuations with normalized logarithmic norm weights
+is at most its absolute logarithmic height. Hence
+\[
+ r_L(u)\le\ell_L(E)+\tfrac13 h(u)+\tfrac12 h(1-u)+O(1).
+\]
+The constant absorbs $2$ and $3$. Since
+$h(1-u)=h(u)+O(1)$ and $h(u)=H(E)+O(1)$, uniform $abc$
+implies $(1/6-\eta)H(E)\le\ell_L(E)+d_L+O_\eta(1)$,
+giving \eqref{sz}.
+
+Conversely, suppose \eqref{sz} holds on the class in
+Theorem~\ref{main}. On the model \eqref{model}, take
+\[
+ k=\max\left(1,\left\lceil\frac{\rho(H(E_t))}{\log 5}\right\rceil\right).
+\]
+Then $\log M\ge\rho(H(E_t))$ and $k=o(h(z))+O(1)$,
+uniformly as $h(z)\to\infty$. The transfer estimate gives
+$\ell_L(E_t)+d_L\le 12h(z)+d_K+O(k)$ using the degree-$12$
+divisor count. When $d_K\ge h(z)$, \eqref{abc} follows
+from nonnegativity of the radical. Otherwise combine
+\eqref{sz} and \eqref{defect} to obtain
+\[
+ h(z)-r_K(z)-d_K
+ \le \frac{\varepsilon}{6}\bigl(13h(z)+O(k)\bigr)
+      +O(k)+O_{\varepsilon,\rho}(1).
+\]
+Choose $\varepsilon$ small in terms of $\eta$ and use
+$k=o(h(z))+O(1)$ to absorb the remaining term.
+The local boundedness of $\rho$ makes the absorbed constant
+uniform on bounded height intervals. Finitely many cusps
+are handled by adjusting the constant. This proves
+\eqref{abc}. In particular the degree bound in \eqref{degree}
+grows at most as $\exp(4\rho(H(E_t))+O(1))$ relative to $K$.
+
+\section{The degree-sixty model}
+
+The model \eqref{model} is V\'elu's quotient of the Tate normal
+form $(1-b,-b,-b,0,0)$ by its order-five point $(0,0)$
+\cite{Velu,Morton}. Its invariants are
+\[
+ c_4=b^4+228b^3+494b^2-228b+1,\qquad
+ \Delta=b(b^2-11b-1)^5.
+\]
+The $j$-map $c_4^3/\Delta$ has degree $60$ after $b=-t^5$.
+The numerator has no common root with the denominator since
+$c_4(0)=1$ and $c_4\equiv 5^5 b^2\bmod(b^2-11b-1)$.
+Height functoriality gives the asserted identity \cite[B.2.5]{HS}.
+The quotient has a rational point of order five with
+coordinates $X,Y$ given by
+\[
+\begin{split}
+ X&=t^8-t^7+2t^6+2t^5+5t^4+3t^3+2t^2+t,\\
+ B&=t(t^4-3t^3+4t^2-2t+1)(t^4+2t^3+4t^2+3t+1)^2,\qquad
+ Y=(B-a_1X-a_3)/2.
+\end{split}
+\]
+The equations of the curve and fifth division polynomial verify
+this point. The dual isogeny supplies a $\mu_5$ line,
+complementary over $\Q(t)$ because the displayed point is rational
+and the mod-$5$ cyclotomic action is nontrivial. These lines
+extend over the smooth locus, where the $5$-torsion is finite
+\'etale, so they remain complementary after specialization. The
+torsion is full over $F$.
+
+The cusps on the $t$-line are $0,\infty$ and the two cosets
+$\alpha\mu_5,\beta\mu_5$, with $\beta=-1-\alpha$.
+Indeed both $\alpha$ and $\beta$ satisfy $T^2+T-1=0$,
+and $(t^5-\alpha^5)(t^5-\beta^5)=t^{10}+11t^5-1$.
+Dividing by $\alpha$ gives
+$D=\{0,\infty\}\cup\mu_5\cup(\beta/\alpha)\mu_5$.
+In the zero chart the reduction is $y^2+xy=x^3$.
+In the pole chart divide $a_i$ by $b^i$ to obtain
+$y^2-xy=x^3$. Both are split nodal with unit $c_4$.
+For unit $t$ away from five, the discriminant and the
+congruence for $c_4$ give good or multiplicative reduction
+according as $z$ reduces outside or inside $D$.
+Nonsplit multiplicative reduction has an unramified
+quadratic twist on its Tate parameterization. Frobenius
+on its mod-$5$ torsion then has eigenvalue $-1$, inconsistent
+with full rational $5$-torsion.
+
+For unit $t$ above five, write $w(5)=1$. Let $b_*$ be a
+nearest root of $b^2-11b-1$ and $x=w(b-b_*)$. The roots
+differ by $\pm5\sqrt5$, of valuation $3/2$. If $x=0$, the
+equation has good reduction. For $x>0$ the resulting
+valuation of $\Delta$ is $5(x+\min(x,3/2))$. Expanding
+$c_4(b_*+u)$ gives coefficient valuations
+$5,9/2,3,3/2,0$ in ascending powers of $u$. Thus
+$w(c_4)=4x$ for $x<5/4$, is at least $5$ for $x=5/4$,
+and equals $5$ for $x>5/4$. The invariant $j$ is integral
+for $x\le3/2$, so these curves are potentially good.
+For $x>3/2$, $j$ has a pole and $-c_6$ is a square.
+To see this at $b_0=-\alpha^5$, use
+\[
+ -c_6(b_0)/b_0^2=-5^6(11b_0+2),\quad
+ 11b_0+2=(3+\alpha)(2\alpha+1)^2\alpha^6,\quad
+ -(3+\alpha)=(\zeta-\zeta^{-1})^2 .
+\]
+The conjugate identities hold at the other root.
+Now $c_4(b)/c_4(b_*)$ is a principal unit, and $w(\Delta)>15$.
+The invariant identity shows that $c_6(b)/c_6(b_*)$ reduces to
+$1$ or $-1$. Both are squares in residue characteristic five,
+so the ratio is a square by Hensel's lemma. The Tate criterion
+therefore gives split multiplicative reduction in this last
+case \cite[Chapter V]{Advanced}. Nonunit $t$ is covered by the
+zero and pole charts. For instance $z=6$ gives $w(b-b_0)=2$
+since $w(6^5-1)=2$. Then $w(\Delta)=35/2$ and $w(j)=-5/2$.
+
+For example, let $\pi$ be a root of the Eisenstein polynomial
+$\Phi_5(1-X^2)$ and set $\zeta=1-\pi^2$, $z=1+\pi$.
+This gives $w(b-b_0)=5/8$, so the preceding valuations
+give $v(c_4)=20$, $v(\Delta)=50$, and $v(j)=10$ in the
+degree-eight local field. It is potentially good and additive
+since $12$ does not divide $50$. After adjoining a sixth root
+of $\pi$, the discriminant valuation is $300$. Scaling the
+short equation by an element of valuation $25$ gives a unit
+discriminant and integral coefficients because
+$3v(c_4),2v(c_6)\ge v(\Delta)$ in this extension.
+
+\section{The sharp exponent and the size of the error}
+
+\begin{proof}[Proof of Corollary~\ref{sharp}]
+Take $z=4^{3^m}$ with $m\to\infty$ and $K=\Q$.
+The valuation of $z-1$ at $3$ is $m+1$, by the
+binomial expansion applied successively to the cube of a
+$3$-adic principal unit. Therefore
+\[
+ r_\Q(z)\le \log\!\left(2(z-1)/3^m\right),\qquad
+ h(z)-r_\Q(z)\ge \log h(z)-O(1).
+\]
+Let $H=H(E_t)$ and take
+$k=\max(1,\lfloor\theta\log H/\log 5\rfloor)$.
+The level satisfies $3\cdot 5^k\gg H^\theta$, and
+$4k\log 5\le 4\theta\log H+O(1)$.
+Apply \eqref{defect} and use $H=60h(z)+O(1)$.
+\end{proof}
+
+The error in Lemma~\ref{transfer} cannot be $o(k)$ uniformly
+over $k$ and all input parameters. Fix one noncuspidal input.
+By the Weil pairing, $L$ contains $\Q(\mu_{5^k})$, which has
+normalized logarithmic discriminant $(k-\tfrac14)\log 5$.
+Normalized logarithmic discriminants are nondecreasing
+under extensions. Since $r_{D,F}(z)+d_K$ is fixed and the
+conductor is nonnegative, the claimed error must be at least
+linear in $k$ on this sequence. This lower bound concerns
+the transfer error. The equivalence by itself does not prove
+\eqref{sz}.
+
+\paragraph{Verification.}
+The accompanying Python script checks the quotient and section identities, coefficient valuations and two examples above five, the third division polynomial coefficients and tame compensation arithmetic at eleven, and initial valuations in the endpoint sequence.
+It checks selected computations. The general implications use the
+written arguments above.
+
+\par\smallskip\noindent The \href{https://github.com/tommac/abc-growing-torsion/tree/b6191d340dbf0a2bb05093e2f32ae02ab438901d}{verification repository} contains the reproducible checks at commit \texttt{b6191d340dbf}.
+
+\begin{thebibliography}{9}
+\bibitem{HS} M. Hindry and J. H. Silverman, \emph{Diophantine
+Geometry: An Introduction}, Springer, 2000.
+\bibitem{Mochizuki} S. Mochizuki, \emph{Arithmetic elliptic curves
+in general position}, Math. J. Okayama Univ. 52 (2010), 1--28.
+\href{https://www.kurims.kyoto-u.ac.jp/~motizuki/Arithmetic%20Elliptic%20Curves%20in%20General%20Position.pdf}{Author's copy}.
+\bibitem{Morton} P. Morton, \emph{Product formulas for the 5-division
+points on the Tate normal form and the Rogers--Ramanujan continued fraction},
+J. Number Theory 200 (2019), 380--396.
+\href{https://doi.org/10.1016/j.jnt.2018.12.013}{DOI}.
+\bibitem{Oesterle} J. Oesterl\'e, \emph{Nouvelles approches du
+« théorème » de Fermat}, Astérisque 161--162 (1988), Exp. 694.
+\href{https://www.numdam.org/item/SB_1987-1988__30__165_0/}{Numdam}.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, Springer, 1979.
+\bibitem{AEC} J. H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, 2nd ed., Springer, 2009.
+\bibitem{Advanced} J. H. Silverman, \emph{Advanced Topics in the
+Arithmetic of Elliptic Curves}, Springer, 1994.
+\bibitem{Velu} J. V\'elu, \emph{Isog\'enies entre courbes
+elliptiques}, C. R. Acad. Sci. Paris S\'er. A-B 273 (1971), A238--A241.
+\end{thebibliography}
+\end{document}
